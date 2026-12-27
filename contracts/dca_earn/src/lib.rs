@@ -1,4 +1,4 @@
-//! DcaEarn: recurring orders on Stellar whose waiting budget earns interest.
+//! AzaleaEarn: recurring orders on Stellar whose waiting budget earns interest.
 //!
 //! A user deposits the whole budget of a DCA plan at the start, and most of it waits for weeks.
 //! Here the waiting part is lent through a DeFindex vault (Blend behind it). Before each order,
@@ -36,10 +36,10 @@ const MAX_INTERVAL: u64 = 366 * 86_400;
 const MAX_PAGE: u32 = 50;
 
 #[contract]
-pub struct DcaEarn;
+pub struct AzaleaEarn;
 
 #[contractimpl]
-impl DcaEarn {
+impl AzaleaEarn {
     /// Runs once, in the deployment transaction. Nobody can initialise the contract first.
     pub fn __constructor(
         e: Env,

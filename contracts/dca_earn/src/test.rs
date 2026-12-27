@@ -169,7 +169,7 @@ const ONE: i128 = PRICE_SCALE;
 
 struct World {
     e: Env,
-    dca: DcaEarnClient<'static>,
+    dca: AzaleaEarnClient<'static>,
     vault: mock_vault::MockVaultClient<'static>,
     usdc: Token<'static>,
     usdc_admin: StellarAssetClient<'static>,
@@ -194,7 +194,7 @@ impl World {
         let router = e.register(mock_router::MockRouter, ());
         let vault = e.register(mock_vault::MockVault, (usdc.clone(),));
         let dca = e.register(
-            DcaEarn,
+            AzaleaEarn,
             (
                 admin.clone(),
                 keeper.clone(),
@@ -206,7 +206,7 @@ impl World {
         StellarAssetClient::new(&e, &usdc).mint(&owner, &(1_000 * UNIT));
         StellarAssetClient::new(&e, &xlm).mint(&router, &(1_000_000 * UNIT));
         let w = World {
-            dca: DcaEarnClient::new(&e, &dca),
+            dca: AzaleaEarnClient::new(&e, &dca),
             vault: mock_vault::MockVaultClient::new(&e, &vault),
             usdc: Token::new(&e, &usdc),
             usdc_admin: StellarAssetClient::new(&e, &usdc),

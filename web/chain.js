@@ -132,7 +132,7 @@ const ERRORS = {
   7: "The lending vault paid nothing back. Try again in a minute.",
 };
 
-/** Turns a simulation error into a sentence. Only DcaEarn's own codes are translated. */
+/** Turns a simulation error into a sentence. Only AzaleaEarn's own codes are translated. */
 export function explain(error) {
   const text = String(error?.message ?? error);
   if (!/HostError|Error\(/.test(text)) return text;

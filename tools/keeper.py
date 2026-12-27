@@ -86,7 +86,7 @@ def tick(contract: str, now: float | None = None, only: int | None = None) -> in
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Runs the due orders of DcaEarn on testnet.")
+    parser = argparse.ArgumentParser(description="Runs the due orders of AzaleaEarn on testnet.")
     parser.add_argument("--once", action="store_true", help="one pass, then stop")
     once = parser.parse_args().once
     state = load_state()

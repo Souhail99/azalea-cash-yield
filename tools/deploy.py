@@ -1,4 +1,4 @@
-"""Deploys everything on testnet: test accounts, a DeFindex vault that lends on Blend, and DcaEarn.
+"""Deploys everything on testnet: test accounts, a DeFindex vault that lends on Blend, and AzaleaEarn.
 
     python3 tools/deploy.py
 
@@ -136,7 +136,7 @@ def vault(admin: str) -> str:
 
 
 def dca_earn(found: dict[str, str], vault_id: str) -> str:
-    step("4. DcaEarn contract")
+    step("4. AzaleaEarn contract")
     contract = load_state().get("dca_earn")
     if not contract:
         cli("contract", "build")
@@ -145,10 +145,10 @@ def dca_earn(found: dict[str, str], vault_id: str) -> str:
             raise SystemExit("`stellar contract build` left no dca_earn.wasm in target/")
         out = cli("contract", "deploy", "--wasm", str(builds[-1]), "--source-account", ADMIN, "--network", "testnet",
                   "--", "--admin", found[ADMIN], "--keeper", found[KEEPER], "--treasury", found[ADMIN],
-                  "--router", SOROSWAP_ROUTER, "--fee_bps", str(FEE_BPS), record="deploy DcaEarn")
+                  "--router", SOROSWAP_ROUTER, "--fee_bps", str(FEE_BPS), record="deploy AzaleaEarn")
         contract = re.findall(r"C[A-Z2-7]{55}", out)[-1]
         remember(dca_earn=contract, wasm_sha256=hashlib.sha256(builds[-1].read_bytes()).hexdigest())
-    print(f"  DcaEarn {contract}")
+    print(f"  AzaleaEarn {contract}")
     if view(contract, "get_vault", asset=USDC) != vault_id:
         invoke(contract, ADMIN, "set_vault", record="accept the vault for USDC", asset=USDC, vault=json.dumps(vault_id))
     return contract
@@ -158,7 +158,7 @@ def write_readme() -> None:
     """Fills the deployment table of the README from deployments/testnet.json."""
     state, readme = load_state(), ROOT / "README.md"
     rows = ["| What | Testnet |", "| --- | --- |"]
-    for label, key in (("DcaEarn contract", "dca_earn"), ("DeFindex vault (Blend strategy)", "vault")):
+    for label, key in (("AzaleaEarn contract", "dca_earn"), ("DeFindex vault (Blend strategy)", "vault")):
         rows.append(f"| {label} | [`{state[key]}`]({EXPLORER}/contract/{state[key]}) |")
     rows += [f"| {tx['step']} | [`{tx['hash'][:12]}…`]({EXPLORER}/tx/{tx['hash']}) |" for tx in state.get("transactions", [])]
     start, end = "<!-- deployment:start -->", "<!-- deployment:end -->"

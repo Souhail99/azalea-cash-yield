@@ -187,7 +187,7 @@ function planCard({ id, plan, value }) {
 function drawContracts() {
   if (!deployment) return;
   $("contracts").replaceChildren(
-    link(`${EXPLORER}/contract/${deployment.dcaEarn}`, "The DcaEarn contract"),
+    link(`${EXPLORER}/contract/${deployment.dcaEarn}`, "The AzaleaEarn contract"),
     link(`${EXPLORER}/contract/${deployment.vault}`, "The DeFindex vault"),
     link(`${EXPLORER}/contract/${deployment.router}`, "The Soroswap router"),
     link("https://github.com/Souhail99/azalea-cash-yield", "Source code"));

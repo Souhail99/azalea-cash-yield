@@ -54,15 +54,15 @@ To keep a keeper running on a server, see [`keeper-docker`](keeper-docker/compos
 <!-- deployment:start -->
 | What | Testnet |
 | --- | --- |
-| DcaEarn contract | [`CBU5SXP7X2GZ5UWYH7T4J6AWNERYJBKBHAQO4BSJ6R7TDAQDIBDVCZCO`](https://stellar.expert/explorer/testnet/contract/CBU5SXP7X2GZ5UWYH7T4J6AWNERYJBKBHAQO4BSJ6R7TDAQDIBDVCZCO) |
+| AzaleaEarn contract | [`CBU5SXP7X2GZ5UWYH7T4J6AWNERYJBKBHAQO4BSJ6R7TDAQDIBDVCZCO`](https://stellar.expert/explorer/testnet/contract/CBU5SXP7X2GZ5UWYH7T4J6AWNERYJBKBHAQO4BSJ6R7TDAQDIBDVCZCO) |
 | DeFindex vault (Blend strategy) | [`CBFWUEDYOKYNCHR6VX7CCK3RNDQZA7GKAXDURFR6RQPPTVAK37HADZUA`](https://stellar.expert/explorer/testnet/contract/CBFWUEDYOKYNCHR6VX7CCK3RNDQZA7GKAXDURFR6RQPPTVAK37HADZUA) |
 | test USDC for azalea-earn-admin | [`d5b185ed8263…`](https://stellar.expert/explorer/testnet/tx/d5b185ed8263285760e10113929bcb34f6b1e8f1418e2e7be00d063d487f0eff) |
 | test USDC for azalea-earn-user | [`288dbfb18846…`](https://stellar.expert/explorer/testnet/tx/288dbfb1884671e69c66982f1abefa5231c061a3b0e2947935f466f0e9afe5ad) |
 | create vault | [`1813f0450b13…`](https://stellar.expert/explorer/testnet/tx/1813f0450b131af532b25e67b3d8714aef2bebcbf23380ed3a55006c020d9a62) |
 | first vault deposit | [`722c19b596fe…`](https://stellar.expert/explorer/testnet/tx/722c19b596feb717fb00e2276019f62567dbce8ffb0b2a46be74c91ec08a80b6) |
 | lend the first deposit | [`7a0442b1e697…`](https://stellar.expert/explorer/testnet/tx/7a0442b1e6976751671b09c7c9b31e1164af16e68bfab21a6274386894b684d2) |
-| deploy DcaEarn | [`2b57099cb015…`](https://stellar.expert/explorer/testnet/tx/2b57099cb015cc1b3f2155188f652d9afb9f68bdd61dd97c25846c61f36bfbd6) |
-| deploy DcaEarn | [`f5ac7c3f5907…`](https://stellar.expert/explorer/testnet/tx/f5ac7c3f59078ed49e046423997f9d462bfbcee3e043eb3535daa0f6a2701f0d) |
+| deploy AzaleaEarn | [`2b57099cb015…`](https://stellar.expert/explorer/testnet/tx/2b57099cb015cc1b3f2155188f652d9afb9f68bdd61dd97c25846c61f36bfbd6) |
+| deploy AzaleaEarn | [`f5ac7c3f5907…`](https://stellar.expert/explorer/testnet/tx/f5ac7c3f59078ed49e046423997f9d462bfbcee3e043eb3535daa0f6a2701f0d) |
 | accept the vault for USDC | [`76bdb70d857f…`](https://stellar.expert/explorer/testnet/tx/76bdb70d857f2366c62953b8c385f635155e339e4ec57b92e2a58ee64baef9f7) |
 | demo: create plan | [`febc78b18661…`](https://stellar.expert/explorer/testnet/tx/febc78b1866172418b1b71b656c6c6bba7e1b8493c4d4b9f869b8dd5ea44ae07) |
 | plan 0: order 1 | [`926af50afac0…`](https://stellar.expert/explorer/testnet/tx/926af50afac026a27b230e1785218cc480b11a0a629c513959ddb637d6b0fc1f) |
@@ -77,7 +77,7 @@ To keep a keeper running on a server, see [`keeper-docker`](keeper-docker/compos
 | Before 14 December 2026 (not submitted) | New, in this repository |
 | --- | --- |
 | The Azalea site, backend and Hyperliquid product | Nothing from them is included |
-| The v1 `DcaManager` contract, on mainnet since October 2026: [`CBOZ…NZLW`](https://stellar.expert/explorer/public/contract/CBOZIS2FLQXJZH2NC5UKLOFZ4KYGOX2X6Y7OELEKQLKWXCGAJJCCNZLW). The budget waits in the contract and earns nothing | A new contract, `DcaEarn`. It doesn't touch v1 or its funds |
+| The v1 `DcaManager` contract, on mainnet since October 2026: [`CBOZ…NZLW`](https://stellar.expert/explorer/public/contract/CBOZIS2FLQXJZH2NC5UKLOFZ4KYGOX2X6Y7OELEKQLKWXCGAJJCCNZLW). The budget waits in the contract and earns nothing | A new contract, `AzaleaEarn`. It doesn't touch v1 or its funds |
 | Fixed order size and a minimum amount for each swap | Lending through DeFindex and Blend, orders that include interest, a minimum price per unit |
 | One way to stop: withdraw the budget | A second way out, in vault shares, when the lending pool has no cash |
 | | Events for every step, a demo page, tests with mock contracts, a deployment script and a testnet keeper |
@@ -89,7 +89,7 @@ Reused from Azalea: its logo, colours and typefaces on the demo page, and from v
 ```mermaid
 sequenceDiagram
     participant U as User
-    participant D as DcaEarn
+    participant D as AzaleaEarn
     participant V as DeFindex vault (Blend)
     participant S as Soroswap
     U->>D: create_strategy (whole budget)
