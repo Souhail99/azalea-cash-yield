@@ -216,17 +216,29 @@ export async function plansOf(owner) {
   }));
 }
 
-/** Orders of a plan with their transactions. RPC servers scan about half a day of ledgers at once. */
-export async function ordersOf(id) {
+/**
+ * What happened to a plan and when: { started, ended, orders }, from its events. Times are in seconds.
+ * RPC servers scan about half a day of ledgers at once, so older events are missing.
+ */
+export async function historyOf(id) {
   const { sequence } = await server().getLatestLedger();
   const { events } = await server().getEvents({
     startLedger: Math.max(1, sequence - 9_000),
     filters: [{
       type: "contract",
       contractIds: [deployment.dcaEarn],
-      topics: [[number("order", "symbol").toXdr("base64"), number(id, "u64").toXdr("base64")]],
+      topics: ["created", "order", "stopped", "left_in_shares"].map((name) =>
+        [number(name, "symbol").toXdr("base64"), number(id, "u64").toXdr("base64")]),
     }],
     limit: 100,
   });
-  return events.map((event) => ({ ...sdk().scValToNative(event.value), hash: event.txHash }));
+  const history = { started: null, ended: null, orders: [] };
+  for (const event of events) {
+    const data = sdk().scValToNative(event.value);
+    const at = Date.parse(event.ledgerClosedAt) / 1000 || null;
+    if ("number" in data) history.orders.push({ ...data, hash: event.txHash, at });
+    else if ("owner" in data) history.started = at;
+    else history.ended = at;
+  }
+  return history;
 }

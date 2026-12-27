@@ -66,6 +66,14 @@ export function describe(plan, value, now) {
   };
 }
 
+/** 1798394000 becomes "Sun, Dec 27, 7:13 PM", in the reader's time zone. The month in words avoids 12/01 or 01/12. */
+export function when(seconds, { zone = false, timeZone } = {}) {
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+    timeZoneName: zone ? "short" : undefined, timeZone,
+  }).format(new Date(Number(seconds) * 1000));
+}
+
 export function countdown(seconds) {
   if (seconds <= 0) return "any moment now";
   if (seconds < 3600) return `in ${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;

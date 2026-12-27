@@ -1,8 +1,8 @@
 import {
-  deployment, explain, EXPLORER, forgetTestWallet, getTestMoney, leaveInShares, ordersOf, plansOf, startPlan, stopPlan,
+  deployment, explain, EXPLORER, forgetTestWallet, getTestMoney, historyOf, leaveInShares, plansOf, startPlan, stopPlan,
   testWallet, Unconfirmed, usdcBalance, varialWallet,
 } from "./chain.js";
-import { costs, countdown, describe, every, format, toUnits, UNIT } from "./plan.js";
+import { costs, countdown, describe, every, format, toUnits, UNIT, when } from "./plan.js";
 
 const FEE_BPS = deployment?.feeBps ?? 10;
 const MAX_ORDERS = 50;
@@ -13,7 +13,7 @@ const state = {
   wallet: null,
   balance: null, // USDC units; null: no USDC account yet
   plans: null, // null: not loaded
-  orders: new Map(), // plan id -> orders already run
+  history: new Map(), // plan id -> { started, ended, orders }
   busy: null, // what is happening, in words
   notice: null, // { bad, text, hash }
   loadError: false,
@@ -160,22 +160,26 @@ function drawPlans() {
 
 function planCard({ id, plan, value }) {
   const d = describe(plan, value, now());
-  const orders = state.orders.get(String(id)) ?? [];
+  const { started, ended, orders } = state.history.get(String(id)) ?? { orders: [] };
   const status = { running: "Running", stopped: "Stopped", finished: "Finished" }[d.status];
-  const figure = (name, text, kind, live) => h("div", { class: kind ?? "" }, h("dt", {}, name), h("dd", live ? { "data-next": String(plan.next_order_at) } : {}, text));
+  const figure = (name, text, kind) => h("div", { class: kind ?? "" }, h("dt", {}, name), h("dd", {}, text));
   return h("article", { class: "panel plan" },
     h("div", { class: "plan-head" },
       h("h3", {}, `${format(plan.amount_per_order)} USDC into XLM, ${every(plan.interval_seconds)}`),
       h("span", {}, `${status}, ${plan.orders_done} of ${plan.orders_total} orders done`)),
+    started ? h("p", { class: "when" }, `Started ${when(started, { zone: true })}`, ended ? `. Stopped ${when(ended)}` : null) : null,
     sand(d.stones, `${plan.orders_done} orders done, ${d.lentOrders} lent`, innerWidth > 900 ? 1100 : 600),
     key(d.stones),
     h("dl", { class: "figures" },
       plan.vault ? figure("Interest earned", `${format(d.interest, 7)} USDC`, "interest") : null,
       plan.active ? figure("Budget still waiting", `${format(d.waiting, 2)} USDC`) : null,
-      plan.active ? figure("Next order", countdown(d.wait), "", true) : null),
+      plan.active ? figure("Next order", [
+        h("span", { "data-next": String(plan.next_order_at) }, countdown(d.wait)),
+        h("span", { class: "when" }, when(plan.next_order_at))]) : null),
     d.late ? h("p", { class: "note bad" }, "This order is late. The keeper may be offline, or the exchange price moved too much. The budget hasn't moved, and you can stop the plan.") : null,
     orders.length ? h("ul", { class: "orders" }, orders.map((o) => h("li", {},
-      h("span", {}, `Order ${o.number}: ${format(o.amount_in)} USDC bought ${format(o.amount_out, 2)} XLM`), txLink(o.hash)))) : null,
+      h("span", {}, `Order ${o.number}: ${format(o.amount_in)} USDC bought ${format(o.amount_out, 2)} XLM`),
+      o.at ? h("span", { class: "when" }, when(o.at)) : null, txLink(o.hash)))) : null,
     plan.active ? h("div", { class: "actions" },
       h("button", { type: "button", class: "quiet", disabled: !!state.busy, onclick: () => stop(id) }, "Stop and get my budget back"),
       plan.shares > 0n ? h("details", { "data-plan": String(id) },
@@ -213,10 +217,14 @@ async function refresh() {
     if (state.wallet === wallet) state.loadError = true;
   }
   draw();
-  // Links to the orders are a bonus: the plans stay readable without them.
-  await Promise.all((state.plans ?? []).filter(({ plan }) => plan.orders_done > 0).map(async ({ id }) => {
-    const orders = await ordersOf(id).catch(() => null);
-    if (orders?.length) state.orders.set(String(id), orders);
+  // Dates and links are a bonus: the plans stay readable without them. A plan that ended is read only once.
+  const complete = ({ id, plan }) => {
+    const known = state.history.get(String(id));
+    return !plan.active && known && (known.ended || known.orders.length === plan.orders_total);
+  };
+  await Promise.all((state.plans ?? []).filter((p) => !complete(p)).map(async ({ id }) => {
+    const history = await historyOf(id).catch(() => null);
+    if (history) state.history.set(String(id), history);
   }));
   if (state.wallet === wallet) drawPlans();
 }
@@ -293,7 +301,7 @@ async function disconnect() {
     if (!(await ask({ title: "Forget this test wallet?", text, yes: "Forget it", no: "Keep it" })) || state.wallet !== wallet) return;
     forgetTestWallet();
   }
-  Object.assign(state, { wallet: null, balance: null, plans: null, orders: new Map(), notice: null, loadError: false });
+  Object.assign(state, { wallet: null, balance: null, plans: null, history: new Map(), notice: null, loadError: false });
   draw();
 }
 

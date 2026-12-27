@@ -1,7 +1,7 @@
 // node --test web/
 import assert from "node:assert/strict";
 import test from "node:test";
-import { costs, countdown, describe, format, toUnits, UNIT } from "./plan.js";
+import { costs, countdown, describe, format, toUnits, UNIT, when } from "./plan.js";
 
 const plan = (changes) => ({
   active: true, orders_total: 4, orders_done: 1, amount_per_order: 5n * UNIT, idle: 0n, shares: 15n * UNIT,
@@ -51,6 +51,12 @@ test("a plan without lending shows no interest", () => {
   const d = describe(plan({ vault: undefined, shares: 0n, idle: 15n * UNIT }), 15n * UNIT, 900);
   assert.equal(d.interest, 0n);
   assert.deepEqual(d.stones, ["done", "next", "idle", "idle"]);
+});
+
+test("dates name the day and the month", () => {
+  const text = (options) => when(1_798_394_400n, options).replace(/\s/g, " ");
+  assert.equal(text({ timeZone: "UTC" }), "Sun, Dec 27, 6:00 PM");
+  assert.equal(text({ timeZone: "America/New_York", zone: true }), "Sun, Dec 27, 1:00 PM EST");
 });
 
 test("countdown", () => {
