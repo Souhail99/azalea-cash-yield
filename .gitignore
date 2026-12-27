@@ -1,0 +1,14 @@
+target/
+test_snapshots/
+__pycache__/
+*.pyc
+
+# Never commit keys
+keeper-docker/keys/
+.env
+.env.*
+*.pem
+*.key
+.stellar/
+.soroban/
+.vercel/

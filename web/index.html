@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azalea Cash Yield</title>
+  <meta name="description" content="Recurring orders on Stellar whose waiting budget earns interest. Testnet demo.">
+  <meta name="theme-color" content="#F3EEE5">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@17.4.0/dist/stellar-sdk.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Azalea" width="132" height="36">
+    <p class="net">Stellar testnet. The money here isn't real.</p>
+    <div id="wallet"></div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="pitch">
+        <h1 id="title">Your money earns while it waits.</h1>
+        <p class="lead">A recurring order needs its whole budget on day one, then most of it sits still for weeks. Here, the part that waits is lent on Blend. Each order takes back its share, with the interest.</p>
+      </div>
+      <form id="form" class="panel" novalidate>
+        <h2>Start a plan</h2>
+        <div class="fields">
+          <label>Amount per order
+            <span class="input"><input id="amount" inputmode="decimal" autocomplete="off" value="5"><span>USDC</span></span>
+          </label>
+          <label>Number of orders
+            <span class="input"><input id="orders" inputmode="numeric" autocomplete="off" value="4"></span>
+          </label>
+          <label>Buy XLM
+            <span class="input"><select id="every">
+              <option value="60">every minute</option>
+              <option value="3600">every hour</option>
+              <option value="86400">every day</option>
+              <option value="604800">every week</option>
+            </select></span>
+          </label>
+        </div>
+        <label class="switch"><input id="lend" type="checkbox" checked> Lend the budget while it waits</label>
+        <div id="preview"></div>
+        <div id="action" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section aria-labelledby="plans-title">
+      <h2 id="plans-title">Your plans</h2>
+      <div id="plans" aria-live="polite"></div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">What happens to the budget</h2>
+      <ol>
+        <li><strong>You pay once.</strong> The budget goes to the contract. It keeps the first order and lends the rest through a DeFindex vault, on Blend.</li>
+        <li><strong>Each order pays itself.</strong> When it's due, the contract takes an equal part of the loan out, interest included, swaps it on Soroswap and sends you the XLM.</li>
+        <li><strong>You can leave at any time.</strong> Stopping a plan returns the unspent budget and its interest. If Blend has no cash that day, you can leave with the vault shares and redeem them later.</li>
+      </ol>
+      <div id="contracts"></div>
+      <p class="fine">Not audited. The interest comes from Blend's test pool, so its rate says nothing about the real network. A keeper run by Azalea starts each order and chooses its minimum price. It can't withdraw a budget.</p>
+    </section>
+  </main>
+</body>
+</html>

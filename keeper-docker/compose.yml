@@ -1,0 +1,9 @@
+# Put the testnet key of the keeper in keeper-docker/keys/identity/azalea-earn-keeper.toml (never committed).
+services:
+  keeper:
+    build:
+      context: ..
+      dockerfile: keeper-docker/Dockerfile
+    volumes:
+      - ./keys:/keys
+    restart: unless-stopped

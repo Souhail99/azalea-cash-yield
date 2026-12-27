@@ -1,0 +1,59 @@
+{
+  "network": "testnet",
+  "admin": "GCX23LWO472TEK5GVMAAV54CN2VRQ3I6YT7GJSYGCFEGJCF7H45UNMVW",
+  "keeper": "GAXVYOM3EXV2Y2UQUKOPM6JFJSMKXV6I255KNC5G7U5VCLFIVRD2UQ4K",
+  "user": "GAX5V64KBJZHIOBVO3HZJUSV5I7VUL3NED7CFIDSN4KPN3T4PFPIXT7R",
+  "transactions": [
+    {
+      "step": "test USDC for azalea-earn-admin",
+      "hash": "d5b185ed8263285760e10113929bcb34f6b1e8f1418e2e7be00d063d487f0eff"
+    },
+    {
+      "step": "test USDC for azalea-earn-user",
+      "hash": "288dbfb1884671e69c66982f1abefa5231c061a3b0e2947935f466f0e9afe5ad"
+    },
+    {
+      "step": "create vault",
+      "hash": "1813f0450b131af532b25e67b3d8714aef2bebcbf23380ed3a55006c020d9a62"
+    },
+    {
+      "step": "first vault deposit",
+      "hash": "722c19b596feb717fb00e2276019f62567dbce8ffb0b2a46be74c91ec08a80b6"
+    },
+    {
+      "step": "lend the first deposit",
+      "hash": "7a0442b1e6976751671b09c7c9b31e1164af16e68bfab21a6274386894b684d2"
+    },
+    {
+      "step": "deploy DcaEarn",
+      "hash": "2b57099cb015cc1b3f2155188f652d9afb9f68bdd61dd97c25846c61f36bfbd6"
+    },
+    {
+      "step": "deploy DcaEarn",
+      "hash": "f5ac7c3f59078ed49e046423997f9d462bfbcee3e043eb3535daa0f6a2701f0d"
+    },
+    {
+      "step": "accept the vault for USDC",
+      "hash": "76bdb70d857f2366c62953b8c385f635155e339e4ec57b92e2a58ee64baef9f7"
+    },
+    {
+      "step": "demo: create plan",
+      "hash": "febc78b1866172418b1b71b656c6c6bba7e1b8493c4d4b9f869b8dd5ea44ae07"
+    },
+    {
+      "step": "plan 0: order 1",
+      "hash": "926af50afac026a27b230e1785218cc480b11a0a629c513959ddb637d6b0fc1f"
+    },
+    {
+      "step": "plan 0: order 2",
+      "hash": "f3bd2914092c3ccd83d861e719c8750123f5145c9d148c35126c0733868e4542"
+    },
+    {
+      "step": "demo: stop plan",
+      "hash": "c3e90405e344432296959890e59cd356435d0f7c689768682254202e1fde8491"
+    }
+  ],
+  "vault": "CBFWUEDYOKYNCHR6VX7CCK3RNDQZA7GKAXDURFR6RQPPTVAK37HADZUA",
+  "dca_earn": "CBU5SXP7X2GZ5UWYH7T4J6AWNERYJBKBHAQO4BSJ6R7TDAQDIBDVCZCO",
+  "wasm_sha256": "3b536975e620aac883f42bbe40a3ddd440f974d58f894f78b0532204045a0899"
+}
