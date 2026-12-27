@@ -2,6 +2,8 @@
 
 **Recurring orders on Stellar whose waiting money earns interest.**
 
+**Live demo:** https://azalea-cash-yield.vercel.app
+
 Someone who buys 100 USDC of XLM every week for a year deposits 5,200 USDC on day one. On average half of it sits idle for the whole year. Azalea Cash Yield lends that waiting budget through a [DeFindex](https://docs.defindex.io) vault on [Blend](https://docs.blend.capital), takes back only what each order needs, and swaps it on [Soroswap](https://docs.soroswap.finance). The interest goes into the next orders, so they get slightly larger.
 
 **Who it's for:** people who already buy a little crypto every week or month and pay for the whole plan up front. They keep the same habit, and the money that waits stops being idle.
