@@ -136,7 +136,7 @@ function drawWallet() {
   if (!state.wallet) return $("wallet").replaceChildren();
   $("wallet").replaceChildren(
     h("span", {}, state.wallet.kind === "test" ? "Test wallet " : "Varial ", link(`${EXPLORER}/account/${state.wallet.address}`, short(state.wallet.address))),
-    state.balance === null ? null : h("span", {}, `${format(state.balance, 2)} USDC`),
+    state.balance === null ? "" : h("span", {}, `${format(state.balance, 2)} USDC`),
     h("button", { type: "button", class: "text", disabled: !!state.busy, onclick: disconnect }, state.wallet.kind === "test" ? "Forget it" : "Disconnect"));
 }
 
@@ -189,7 +189,8 @@ function drawContracts() {
   $("contracts").replaceChildren(
     link(`${EXPLORER}/contract/${deployment.dcaEarn}`, "The DcaEarn contract"),
     link(`${EXPLORER}/contract/${deployment.vault}`, "The DeFindex vault"),
-    link(`${EXPLORER}/contract/${deployment.router}`, "The Soroswap router"));
+    link(`${EXPLORER}/contract/${deployment.router}`, "The Soroswap router"),
+    link("https://github.com/Souhail99/azalea-cash-yield", "Source code"));
 }
 
 function draw() {
