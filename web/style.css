@@ -71,6 +71,12 @@ button { font: 500 17px Jost, sans-serif; cursor: pointer; }
 .note a { color: inherit; }
 .note.bad { background: #F3DDD3; color: #6E2A17; }
 
+.ask { width: min(460px, calc(100vw - 40px)); padding: clamp(24px, 4vw, 36px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); }
+.ask::backdrop { background: rgb(33 25 19 / .45); }
+.ask p { margin-top: 14px; }
+.ask .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+.ask .choices button { margin: 0; padding: 12px 18px; font-size: 17px; }
+
 #plans { display: grid; gap: 24px; margin-top: 20px; }
 .empty { color: var(--muted); max-width: 40em; }
 .plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }

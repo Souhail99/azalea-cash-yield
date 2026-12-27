@@ -135,7 +135,7 @@ Lending is a choice for each plan. The vault address is part of what the user si
 - **The keeper sets the minimum price.** Someone who steals its key could run due orders at a bad price. They couldn't withdraw a budget or send it elsewhere. On testnet the keeper reads the price from the Soroswap pool, because test tokens have no market. On mainnet it needs an independent price.
 - **Lending adds risk.** A loss in Blend or a bug in DeFindex would reduce the waiting budget. If the pool has no cash, orders wait.
 - **The vault manager has power.** It can move the vault's funds between its strategies, and pause them. In this deployment the vault has one strategy and can't be upgraded.
-- **What the tests don't prove.** They use mocks of the router and the vault. The testnet transactions below are what exercises the real DeFindex, Blend and Soroswap contracts.
+- **What the tests don't prove.** They use mocks of the router and the vault. The testnet transactions listed above are what exercises the real DeFindex, Blend and Soroswap contracts.
 - **The testnet interest rate says nothing about mainnet.**
 
 ## Before mainnet

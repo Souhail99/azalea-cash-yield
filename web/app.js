@@ -265,9 +265,31 @@ const leave = (id) => run(signing("Stopping the plan"), async () => {
   const { hash } = await leaveInShares(state.wallet, id);
   return { text: "Plan stopped. The vault shares are in your wallet.", hash };
 });
-function disconnect() {
-  if (state.wallet.kind === "test") {
-    if (!confirm("Forget this test wallet? Its plans keep running, but this browser won't be able to stop them.")) return;
+/** Asks a question in the page's own style. Resolves to true only if the user picks `yes`. Escape means no. */
+function ask({ title, text, yes, no }) {
+  return new Promise((resolve) => {
+    const box = h("dialog", { class: "ask", "aria-labelledby": "ask-title", "aria-describedby": "ask-text" },
+      h("form", { method: "dialog" },
+        h("h2", { id: "ask-title" }, title),
+        h("p", { id: "ask-text" }, text),
+        h("div", { class: "choices" },
+          h("button", { class: "quiet", value: "no" }, no),
+          h("button", { class: "primary", value: "yes" }, yes))));
+    box.addEventListener("click", (event) => { if (event.target === box) box.close("no"); }); // a click outside
+    box.addEventListener("close", () => { box.remove(); resolve(box.returnValue === "yes"); });
+    document.body.append(box);
+    box.showModal();
+  });
+}
+
+async function disconnect() {
+  const wallet = state.wallet;
+  if (wallet.kind === "test") {
+    const running = state.plans?.filter(({ plan }) => plan.active).length;
+    const text = running === 0
+      ? "None of its plans is running, so you lose nothing but test money. You can create a new one right after."
+      : "Its plans keep running, but this browser won't be able to stop them. To get the test budget back, stop them first.";
+    if (!(await ask({ title: "Forget this test wallet?", text, yes: "Forget it", no: "Keep it" })) || state.wallet !== wallet) return;
     forgetTestWallet();
   }
   Object.assign(state, { wallet: null, balance: null, plans: null, orders: new Map(), notice: null, loadError: false });
