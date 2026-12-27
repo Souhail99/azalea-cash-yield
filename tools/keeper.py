@@ -1,6 +1,6 @@
 """Keeper: runs the orders that are due.
 
-    python3 tools/keeper.py           every 20 seconds
+    python3 tools/keeper.py           every 5 seconds
     python3 tools/keeper.py --once    one pass
 
 It signs with the CLI identity `azalea-earn-keeper`. That key can only run due orders and choose
@@ -19,7 +19,7 @@ import stellar_cli
 from stellar_cli import KEEPER, PRICE_SCALE, CliError, address, fmt, invoke, load_state, quote, view
 
 MAX_SLIPPAGE_BPS = 300
-POLL_SECONDS = 20
+POLL_SECONDS = 5
 PAGE = 20
 RETRY_FIRST, RETRY_MAX = 30, 300
 

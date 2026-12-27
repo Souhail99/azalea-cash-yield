@@ -12,3 +12,4 @@ keeper-docker/keys/
 .stellar/
 .soroban/
 .vercel/
+.DS_Store
